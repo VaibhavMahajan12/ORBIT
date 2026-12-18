@@ -1,82 +1,326 @@
-# ORBIT — Your Life. In Sync.
+# 🌌 ORBIT — Your Life. In Sync.
 
-Cross-platform Flutter app (Android + Web) with a FastAPI backend.
+**ORBIT** is a cross-platform personal productivity and lifestyle management application built using Flutter and FastAPI. It helps users organize their daily schedules, track sleep patterns, monitor productivity, and understand their consistency through analytics.
 
-## Included in this first build
-- Email/password registration and login (JWT authentication)
-- Personal daily schedule with create, edit, delete
-- Repeat activities daily for a week/month or across custom dates
-- User-controlled task status: pending / done / not done / skipped
-- Manual sleep logging (bedtime, wake time, quality, notes)
-- Monthly analytics: completion rate, activity totals, sleep trend
-- Responsive Flutter interface with light/dark theme
-- PostgreSQL-ready backend; SQLite is used by default for local development
+ORBIT focuses on making everyday planning simple, organized, and meaningful.
 
-## Architecture
-- `app/`: Flutter Android + Web client
-- `backend/`: FastAPI REST API + SQLAlchemy
-- User data is scoped to the authenticated account.
+## 🚀 Live Deployment
 
-## 1. Run the backend locally (Windows PowerShell)
+| Component | Technology | Status |
+|---|---|---|
+| Frontend | Flutter Web | 🟢 Deployed |
+| Backend | FastAPI | 🟢 Deployed |
+| Database | Neon PostgreSQL | 🟢 Connected |
+| Hosting | Vercel | 🟢 Active |
+
+**Live Application:**  
+https://orbit-app-steel.vercel.app
+
+**Backend API:**  
+https://orbit-backend-phi.vercel.app
+
+**API Documentation (Swagger):**  
+https://orbit-backend-phi.vercel.app/docs
+
+**Backend Health Check:**  
+https://orbit-backend-phi.vercel.app/health
+
+---
+
+## ✨ Features
+
+### 📅 Personal Schedule Management
+- Create, edit, and delete daily activities.
+- Organize activities by category.
+- Set activity dates and time slots.
+- Assign priorities to activities.
+- Repeat activities across multiple days.
+- Track task status:
+  - Pending
+  - Done
+  - Not Done
+  - Skipped
+
+### 😴 Sleep Tracker
+- Manually record bedtime and wake-up time.
+- Track sleep duration.
+- Record sleep quality.
+- Add personal notes about sleep patterns.
+
+### 📊 Productivity Analytics
+- Monthly activity statistics.
+- Activity completion rate.
+- Activity-wise performance tracking.
+- Current and best completion streaks.
+- 30-day consistency tracking.
+- Selectable 12-week stability trend.
+- Dynamic activity calendar based on actual scheduled activities.
+
+### 🎨 User Interface
+- Modern and responsive Flutter interface.
+- Light and dark themes.
+- Interactive dashboard.
+- Calendar-based scheduling.
+- Cross-platform architecture (Android + Web).
+
+---
+
+## 🧠 Dynamic Analytics System
+
+ORBIT automatically generates analytics using the user's actual activity history.
+
+Whenever a new activity is created in My Schedule:
+
+1. The activity is stored in PostgreSQL.
+2. Its title automatically appears in the Analytics section.
+3. Completion status is reflected in performance statistics.
+4. Daily activity records contribute to consistency calculations.
+5. Streaks and stability trends are updated using activity history.
+
+The analytics system supports a historical date range of up to ten years through the backend activity-list endpoint.
+
+---
+
+## 🏗️ Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Flutter |
+| Programming Language | Dart |
+| Backend | Python |
+| Backend Framework | FastAPI |
+| Database | PostgreSQL |
+| Database Hosting | Neon |
+| ORM | SQLAlchemy |
+| API Communication | REST API |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Vercel |
+| API Documentation | Swagger / OpenAPI |
+
+---
+
+## 📁 Project Architecture
+
+```text
+ORBIT/
+│
+├── app/
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── screens/
+│   │   ├── widgets/
+│   │   ├── services/
+│   │   └── ...
+│   │
+│   ├── web/
+│   ├── android/
+│   └── pubspec.yaml
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── schemas/
+│   │   └── ...
+│   │
+│   ├── requirements.txt
+│   └── .env.example
+│
+└── README.md
+```
+
+*Note: This represents the high-level project structure.*
+
+---
+
+## ⚙️ Local Development Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd ORBIT
+```
+
+### 2. Backend Setup
+
+Python 3.12 is recommended.
+
 ```powershell
 cd backend
+
 py -3.12 -m venv .venv
+
 .\.venv\Scripts\Activate.ps1
+
 python -m pip install -r requirements.txt
+```
+
+Create your environment file:
+
+```powershell
 copy .env.example .env
+```
+
+Configure your database connection and other required environment variables.
+
+Start the backend:
+
+```powershell
 uvicorn app.main:app --reload
 ```
-API: http://127.0.0.1:8000  
-API docs: http://127.0.0.1:8000/docs
 
-Python 3.12 is recommended. Python 3.14 may have dependency compatibility issues.
+Backend:
 
-## 2. Run the Flutter app
-Install Flutter SDK and Android Studio (Android SDK), then:
+`http://127.0.0.1:8000`
+
+Swagger Documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```powershell
-# Run these commands from the extracted ORBIT project folder:
 cd app
+
 flutter pub get
+```
+
+Run the application:
+
+```powershell
 flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000
 ```
 
-If your terminal is already inside the `app` folder, **do not run `cd app` again**. Run only `flutter pub get` and `flutter run ...`. The Flutter project is already created; do not run `flutter create .` over it.
-For Android emulator, use:
-```powershell
-flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:8000
+---
+
+## 🗄️ Database Configuration
+
+ORBIT uses **Neon PostgreSQL** for its deployed production database.
+
+The backend connects to PostgreSQL through SQLAlchemy.
+
+For local development, SQLite can be used as the default database if configured in the backend.
+
+Example PostgreSQL connection format:
+
+```env
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE?sslmode=require
 ```
-For a physical Android phone, set API_BASE_URL to your computer's LAN IP, e.g.
-`http://192.168.1.10:8000` (both devices must be on the same Wi-Fi).
 
-## 3. Database
-Default local database: `backend/orbit.db` (created automatically).
-For PostgreSQL, set `DATABASE_URL` in `backend/.env`, for example:
-`postgresql+psycopg://orbit_user:password@localhost:5432/orbit`
+Never commit database credentials, `.env` files, or production secrets to GitHub.
 
-Never commit `.env`, database files, or production secrets.
+---
 
-## 4. Build
-Web:
-```powershell
-flutter build web --release --dart-define=API_BASE_URL=https://YOUR-API-DOMAIN
+## ☁️ Deployment Architecture
+
+ORBIT uses Vercel for hosting both the frontend and backend.
+
+### Frontend Deployment
+- Platform: Vercel
+- Framework Preset: Other
+- Root Directory: `app`
+- Output Directory: `build/web`
+- Build Command: Flutter Web Release Build
+
+### Backend Deployment
+- Platform: Vercel
+- Framework: FastAPI
+- Root Directory: `backend`
+- Database: Neon PostgreSQL
+
+The frontend communicates with the deployed backend through the configured `API_BASE_URL`.
+
+Production API:
+
+```text
+https://orbit-backend-phi.vercel.app
 ```
-Android APK:
-```powershell
-flutter build apk --release --dart-define=API_BASE_URL=https://YOUR-API-DOMAIN
+
+Production Frontend:
+
+```text
+https://orbit-app-steel.vercel.app
 ```
-The APK and web build require a deployed HTTPS backend to sync between devices.
 
-## Current scope
-The AI Coach is intentionally excluded. This build focuses on scheduling, manual sleep logging, and analytics (single-user local mode; login/authentication disabled). Reliable scheduled notifications, password reset/email verification, recurring-series editing, and production deployment are follow-on milestones.
+---
 
-## Important
-This is the first runnable cross-platform foundation, not yet a public production deployment.
-Before public launch, configure HTTPS hosting, managed PostgreSQL, secret management,
-rate limiting, backups, email verification/password reset, privacy policy, and Android
-notification permissions. The AI Coach is intentionally excluded for now.
+## 🔌 API Endpoints
 
-## Dynamic activity analytics update
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Backend health check |
+| GET | `/activities` | Retrieve activities |
+| POST | `/activities` | Create an activity |
 
-The Analytics page now derives its activity rows from the user's actual scheduled activity titles. Adding a new activity in My Schedule automatically creates a corresponding row in the monthly activity calendar and an entry in Activity Goal Performance. Check-ins are reflected using the saved status (`done`, `not_done`, `skipped`, or `pending`). The page also calculates current/best completed-day streaks, 30-day consistency, and a selectable 12-week stability trend from the user's activity history. The backend activity list endpoint accepts up to ten years of history for these calculations.
+The activity listing endpoint supports date-range filtering.
 
-After replacing the project, run `flutter pub get` in `ORBIT/app`, and restart the FastAPI backend so the updated date-range limit is active.
+Example:
+
+```http
+GET /activities?start=2026-12-18&end=2026-12-19
+```
+
+For the complete API schema, visit:
+
+https://orbit-backend-phi.vercel.app/docs
+
+---
+
+## 🔐 Current Development Scope
+
+The current version focuses on:
+
+- Personal scheduling.
+- Activity management.
+- Manual sleep tracking.
+- Productivity analytics.
+- PostgreSQL database integration.
+- Cloud-based frontend and backend deployment.
+
+**Currently excluded:**
+- Login and registration functionality.
+- AI Life Coach.
+- Automated notifications.
+- Password recovery and email verification.
+
+These features may be considered for future development.
+
+---
+
+## 🔮 Future Improvements
+
+- User authentication and individual user accounts.
+- AI-powered personal productivity assistant.
+- Automated reminders and notifications.
+- Advanced sleep analysis.
+- Improved productivity recommendations.
+- Android application release.
+- Enhanced personalization and reporting.
+
+---
+
+## 👨‍💻 Developer
+
+**Vaibhav Mahajan**
+
+Second Year Computer Engineering Student
+
+GitHub: https://github.com/VaibhavMahajan12
+
+---
+
+## 📜 License
+
+This project is currently developed as a personal development project. Licensing and distribution terms can be defined before public release.
+
+---
+
+<p align="center">
+  <b>ORBIT — Your Life. In Sync. 🌌</b>
+  <br>
+  Plan better. Sleep better. Live better.
+</p>
